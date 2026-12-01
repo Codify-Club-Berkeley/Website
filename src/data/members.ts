@@ -79,6 +79,13 @@ export const members: Member[] = [
       url: null,
    },
    {
+      imagePath: require("../assets/Images/Headshots/FA26/Aadit_Abhilash.jpeg"),
+      name: "Aadit Abhilash",
+      title: "Project Lead",
+      backContent: null,
+      url: "https://www.linkedin.com/in/aadit-abhilash/",
+   },
+   {
       imagePath: require("../assets/Images/Headshots/FA26/Emiliano_Cereceres.jpg"),
       name: "Emiliano Cereceres",
       title: "Project Lead",
@@ -147,13 +154,6 @@ export const members: Member[] = [
       title: "Developer",
       backContent: null,
       url: "https://linkedin.com/in/karthik-subramanian-07",
-   },
-   {
-      imagePath: require("../assets/Images/Headshots/FA26/Aadit_Abhilash.jpeg"),
-      name: "Aadit Abhilash",
-      title: "Project Lead",
-      backContent: null,
-      url: "https://www.linkedin.com/in/aadit-abhilash/",
    },
    {
       imagePath: require("../assets/Images/Headshots/FA26/Prabhav_Goel.jpg"),
