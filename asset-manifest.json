@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.38da2164.css",
-    "main.js": "/static/js/main.40fcef25.js",
+    "main.css": "/static/css/main.a8577d62.css",
+    "main.js": "/static/js/main.51e93453.js",
     "static/media/Hike.png": "/static/media/Hike.11e4a8fb12f161a2e90c.png",
     "static/media/SP26GroupPhoto.jpg": "/static/media/SP26GroupPhoto.59e753c12f1633c69b5e.jpg",
     "static/media/photo_strip3.JPG": "/static/media/photo_strip3.e5dec8267c9f3345d7ce.JPG",
@@ -34,7 +34,11 @@
     "static/media/Phil_Qiu.jpg": "/static/media/Phil_Qiu.84fa2443670d50aaaeb8.jpg",
     "static/media/Arthur_Sanchez.jpg": "/static/media/Arthur_Sanchez.f2dca093a6b5360d05b5.jpg",
     "static/media/Diego_Zamora_Martinez.jpg": "/static/media/Diego_Zamora_Martinez.669694fafaca678b6f44.jpg",
+    "static/media/sp26-k1-speed.jpg": "/static/media/sp26-k1-speed.79a469a9f6c7fefdaef4.jpg",
     "static/media/Cady He.jpeg": "/static/media/Cady He.9a66d541b11435d58aa8.jpeg",
+    "static/media/sp26-retreat-diner.jpg": "/static/media/sp26-retreat-diner.e8a3497f364f40eabd82.jpg",
+    "static/media/sp26-retreat-lake.jpg": "/static/media/sp26-retreat-lake.fe753dcf5181e37e5563.jpg",
+    "static/media/sp26-banquet.jpg": "/static/media/sp26-banquet.9209755bc59f23d90db3.jpg",
     "static/media/gate.jpeg": "/static/media/gate.0066c476c85b572412cf.jpeg",
     "static/media/Daniel_Smothers.jpg": "/static/media/Daniel_Smothers.6e16a0143fa62582ca1d.jpg",
     "static/media/Aadit_Abhilash.jpeg": "/static/media/Aadit_Abhilash.00c7a42e2f7ae1fc1435.jpeg",
@@ -51,11 +55,11 @@
     "static/media/Vikram_Nandi.jpg": "/static/media/Vikram_Nandi.9d5e8933823b5e3c5d8c.jpg",
     "static/media/ndinomics-logo.svg": "/static/media/ndinomics-logo.8617accf9fdf31e2a0b9b845d6d3f6eb.svg",
     "index.html": "/index.html",
-    "main.38da2164.css.map": "/static/css/main.38da2164.css.map",
-    "main.40fcef25.js.map": "/static/js/main.40fcef25.js.map"
+    "main.a8577d62.css.map": "/static/css/main.a8577d62.css.map",
+    "main.51e93453.js.map": "/static/js/main.51e93453.js.map"
   },
   "entrypoints": [
-    "static/css/main.38da2164.css",
-    "static/js/main.40fcef25.js"
+    "static/css/main.a8577d62.css",
+    "static/js/main.51e93453.js"
   ]
 }
