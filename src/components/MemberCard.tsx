@@ -101,9 +101,11 @@ const MemberCard: React.FC<MemberCardProps> = ({ imagePath, name, title, url, ba
             <h3 className="mb-1 text-lg font-semibold leading-tight text-black">{name}</h3>
             <p className="mb-4 text-xs text-navbar-purple">{title}</p>
             <h4 className="mb-3 text-sm font-semibold text-black">About me</h4>
-            <p className="mb-0 text-sm leading-relaxed text-gray-600">
-              {backContent || "Bio coming soon"}
-            </p>
+            {backContent && (
+              <p className="mb-0 text-sm leading-relaxed text-gray-600">
+                {backContent}
+              </p>
+            )}
             </div>
           </div>
           {canScroll && isFlipped && (
