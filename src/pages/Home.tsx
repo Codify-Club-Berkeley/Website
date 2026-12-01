@@ -28,6 +28,11 @@ export default function Home() {
 		require("../assets/Images/General/fa25-sf.jpg"),
 		require("../assets/Images/General/fa26-sf.jpg"),
 		require("../assets/Images/General/fa25-social2.JPG"),
+		// new sp26 photos from the Codify Images drive
+		require("../assets/Images/General/sp26-banquet.jpg"),
+		require("../assets/Images/General/sp26-k1-speed.jpg"),
+		require("../assets/Images/General/sp26-retreat-lake.jpg"),
+		require("../assets/Images/General/sp26-retreat-diner.jpg"),
 	];
 
 	return (

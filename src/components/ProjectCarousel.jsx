@@ -1,102 +1,75 @@
-import React, { useState } from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import MobileStepper from "@mui/material/MobileStepper";
-import Button from "@mui/material/Button";
-import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
-import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
-import SwipeableViews from "react-swipeable-views";
-import useTheme from "@mui/system/useTheme";
-import useMediaQuery from "@mui/material/useMediaQuery";
+import React, { useEffect, useRef } from "react";
+import "./ProjectCarousel.css";
+
+// how fast the projects move across the screen (pixels per second)
+const SCROLL_SPEED = 35;
+
+function ProjectCard({ project, hidden }) {
+  return (
+    <div className="project-strip-card">
+      <div className="project-strip-logo">
+        {project.imgSource && (
+          <img
+            src={project.imgSource}
+            alt={hidden ? "" : project.projectTitle}
+          />
+        )}
+      </div>
+      <p className="project-strip-title">{project.projectTitle}</p>
+      <p className="project-strip-description">{project.shortDescription}</p>
+      {project.technologies.length > 0 && (
+        <p className="project-strip-tech">
+          Technologies: {project.technologies.join(", ")}
+        </p>
+      )}
+    </div>
+  );
+}
 
 function ProjectCarousel({ projects }) {
-  const [activeStep, setActiveStep] = useState(0);
-  const maxSteps = projects.length;
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const trackRef = useRef(null);
+  const groupRef = useRef(null);
 
-  const handleNext = () => {
-    setActiveStep((prevActiveStep) => (prevActiveStep + 1) % maxSteps);
-  };
+  // same idea as the photo strip: scroll time is based on how wide one set of
+  // projects is, so the speed stays the same on every screen size
+  useEffect(() => {
+    const track = trackRef.current;
+    const group = groupRef.current;
+    if (!track || !group) return;
 
-  const handleBack = () => {
-    setActiveStep((prevActiveStep) =>
-      prevActiveStep === 0 ? maxSteps - 1 : prevActiveStep - 1
-    );
-  };
+    const updateDuration = () => {
+      const groupWidth = group.getBoundingClientRect().width;
+      if (groupWidth > 0) {
+        track.style.setProperty(
+          "--project-scroll-duration",
+          `${groupWidth / SCROLL_SPEED}s`
+        );
+      }
+    };
+
+    const observer = new ResizeObserver(updateDuration);
+    observer.observe(group);
+    updateDuration();
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div>
-      <Box
-        sx={{
-          width: "100%",
-          maxWidth: isMobile ? 400 : 600,
-          margin: "auto",
-          boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
-          backgroundColor: "white",
-        }}
-      >
-        <SwipeableViews
-          index={activeStep}
-          onChangeIndex={(index) => setActiveStep(index)}
-          enableMouseEvents
-        >
-          {projects.map((project, index) => (
-            <Box
-              key={index}
-              display="flex"
-              alignItems="center"
-              padding={4}
-              sx={{
-                flexDirection: isMobile ? "column" : "row",
-                width: "100%",
-                boxSizing: "border-box",
-              }}
-            >
-              {project.imgSource && (
-                <img
-                  src={project.imgSource}
-                  alt={project.projectTitle}
-                  style={{ width: 200, height: 150, objectFit: "scale-down" }}
-                />
-              )}
-              <div>
-                <Typography mt={4} ml={4} variant="h5">
-                  {project.projectTitle}
-                </Typography>
-                <Typography mt={2} ml={4} variant="body1">
-                  {project.shortDescription}
-                </Typography>
-                <Typography mt={2} ml={4} variant="body2">
-                  Technologies: {project.technologies.join(", ")}
-                </Typography>
-              </div>
-            </Box>
+    <div className="project-strip" role="region" aria-label="Codify projects">
+      <div ref={trackRef} className="project-strip-track">
+        <div ref={groupRef} className="project-strip-group">
+          {projects.map((project) => (
+            <ProjectCard key={project.projectTitle} project={project} />
           ))}
-        </SwipeableViews>
-        <MobileStepper
-          steps={maxSteps}
-          position="static"
-          activeStep={activeStep}
-          nextButton={
-            <Button size="small" onClick={handleNext} disabled={maxSteps <= 1}>
-              Next
-              <KeyboardArrowRight />
-            </Button>
-          }
-          backButton={
-            <Button size="small" onClick={handleBack} disabled={maxSteps <= 1}>
-              <KeyboardArrowLeft />
-              Back
-            </Button>
-          }
-        />
-      </Box>
-      {/* <br></br>
+        </div>
 
-      <div className="text-center">
-        <p className="italic">Projects Summary</p>
-      </div> */}
+        {/* second copy of the projects so the loop never has a gap */}
+        <div className="project-strip-group" aria-hidden="true">
+          {projects.map((project) => (
+            <ProjectCard key={project.projectTitle} project={project} hidden />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

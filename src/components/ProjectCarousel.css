@@ -1,0 +1,108 @@
+.project-strip {
+  --card-gap: 1.25rem;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 1rem;
+  /* fade the cards in and out at the edges */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 2.5rem,
+    black calc(100% - 2.5rem),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 2.5rem,
+    black calc(100% - 2.5rem),
+    transparent
+  );
+}
+
+.project-strip-track {
+  display: flex;
+  width: max-content;
+  animation: project-strip-scroll var(--project-scroll-duration, 60s) linear
+    infinite;
+}
+
+.project-strip-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--card-gap);
+  padding-right: var(--card-gap);
+}
+
+.project-strip-card {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 16rem;
+  padding: 1.5rem;
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.project-strip-logo {
+  display: flex;
+  align-items: center;
+  height: 4.5rem;
+  margin-bottom: 1rem;
+}
+
+.project-strip-logo img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.project-strip-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #1f1f1f;
+}
+
+.project-strip-description {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #333;
+}
+
+.project-strip-tech {
+  margin: auto 0 0;
+  padding-top: 0.75rem;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+/* no moving animation for people who turn off motion in their settings */
+@media (prefers-reduced-motion: reduce) {
+  .project-strip {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .project-strip-track {
+    animation: none;
+  }
+
+  .project-strip-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@keyframes project-strip-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
